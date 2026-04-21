@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="|${pageName}|"></title>
+</head>
+<body>
+     <h1>Home_Page</h1>
+<!--    로그인이 되어있으면 Controller 에서 nickname을 보내줌-->
+<!--    nickname 이 null 이면 로그인 하지 않은 상태-->
+<!--    로그인한 사용자에게는 회원가입, 로그인 버튼 출력 및 화면에 nickname 출력-->
+<!--    로그인하지 않은 사용자에게는 유저 정보, 관리자페이지 로그아웃 버튼 출력-->
+     <div>
+         <h1><a th:href="|/${loginType}|">[[${pageName}]]</a></h1> <hr/>
+         <div th:if="${nickname == null}">
+             <h3>로그인 되어있지 않습니다!</h3>
+             <button th:onclick="|location.href='@{/{loginType}/join (loginType=${loginType})}'|">회원 가입</button> <br/><br/>
+             <button th:onclick="|location.href='@{/{loginType}/login (loginType=${loginType})}'|">로그인</button>
+         </div>
+         <div th:unless="${nickname == null}">
+             <h3>[[${nickname}]]님 환영합니다!</h3>
+             <button th:onclick="|location.href='@{/{loginType}/info (loginType=${loginType})}'|">유저 정보</button> <br/><br/>
+             <button th:onclick="|location.href='@{/{loginType}/admin (loginType=${loginType})}'|">관리자 페이지</button> <br/><br/>
+             <button th:onclick="|location.href='@{/{loginType}/logout (loginType=${loginType})}'|">로그아웃</button>
+         </div>
+     </div>
+    
+</body>
+</html>

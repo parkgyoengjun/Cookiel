@@ -1,0 +1,14 @@
+spring:
+  application:
+    name: Cookie
+
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/testdb
+    username: root
+    password: RUdwns64-=!!@
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
